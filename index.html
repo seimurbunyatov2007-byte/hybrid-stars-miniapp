@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>Hybrid Stars</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101426;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 20px 16px 100px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .logo { font-size: 23px; font-weight: 800; }
+    .logo span { color: #a78bfa; }
+    .avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: #302653;
+      display: grid; place-items: center;
+      font-size: 20px;
+    }
+    .welcome { color: #aab1c7; font-size: 14px; }
+    h1 { font-size: 25px; margin: 8px 0 20px; }
+    .balance {
+      background: linear-gradient(135deg,#6545c5,#392b78);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+    .balance small { color: #e0d8ff; }
+    .amount { font-size: 34px; font-weight: bold; margin: 12px 0; }
+    .balance p { font-size: 12px; color: #ded5ff; margin: 0; }
+    .section-title { font-size: 18px; margin: 24px 0 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .tile, .offer {
+      background: #1b2238;
+      border: 1px solid #303954;
+      border-radius: 16px;
+      padding: 17px;
+    }
+    .tile { cursor: pointer; min-height: 112px; }
+    .tile .emoji { font-size: 25px; }
+    .tile strong { display: block; margin-top: 12px; }
+    .tile small, .muted { color: #9da8c2; font-size: 12px; }
+    .offer { margin-bottom: 12px; }
+    .offer strong { font-size: 16px; }
+    .offer p { color: #aab1c7; font-size: 13px; line-height: 1.5; }
+    button {
+      background: #8060e9;
+      border: 0;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .offer button { width: 100%; }
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #171d30;
+      border-top: 1px solid #303954;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 3px calc(12px + env(safe-area-inset-bottom));
+    }
+    .nav button {
+      background: transparent;
+      color: #aab1c7;
+      padding: 7px 5px;
+      font-size: 11px;
+    }
+    .nav button.active { color: #b69cff; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: #aab1c7;
+      background: #1b2238;
+      border-radius: 16px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">HYBRID <span>STARS</span></div>
+    <div class="avatar">⭐</div>
+  </div>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="welcome" id="greeting">Добро пожаловать!</div>
+      <h1>Твой заработок начинается здесь</h1>
+
+      <div class="balance">
+        <small>Мой баланс</small>
+        <div class="amount">— ⭐</div>
+        <p>Баланс загрузится после подключения к боту</p>
+      </div>
+
+      <div class="section-title">Быстрый доступ</div>
+      <div class="grid">
+        <div class="tile" onclick="showPage('tasks')">
+          <div class="emoji">📋</div>
+          <strong>Задания</strong>
+          <small>Выполняй задания</small>
+        </div>
+        <div class="tile" onclick="showPage('partners')">
+          <div class="emoji">🤝</div>
+          <strong>Партнёры</strong>
+          <small>Партнёрские предложения</small>
+        </div>
+        <div class="tile" onclick="showPage('referrals')">
+          <div class="emoji">👥</div>
+          <strong>Приглашения</strong>
+          <small>Развивай свою сеть</small>
+        </div>
+        <div class="tile" onclick="showPage('profile')">
+          <div class="emoji">👤</div>
+          <strong>Профиль</strong>
+          <small>Твоя статистика</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" class="page">
+      <h1>📋 Задания</h1>
+      <div class="empty">Задания появятся здесь после подключения к Hybrid Stars.</div>
+    </section>
+
+    <section id="partners" class="page">
+      <h1>🤝 Партнёрские предложения</h1>
+      <div class="empty">
+        Здесь будут партнёрские программы, ссылки, условия и комиссии.
+        <br><br>
+        Скоро появятся первые предложения!
+      </div>
+    </section>
+
+    <section id="referrals" class="page">
+      <h1>👥 Партнёрская система</h1>
+      <div class="offer">
+        <strong>Приглашай друзей</strong>
+        <p>Получай вознаграждения за активность приглашённых пользователей.</p>
+        <div class="muted">Реферальная статистика загрузится после подключения.</div>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <h1>👤 Мой профиль</h1>
+      <div class="offer">
+        <strong id="username">Пользователь Telegram</strong>
+        <p id="userId">ID: ожидается авторизация</p>
+        <p>Статистика и история операций появятся после подключения к боту.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav">
+    <button class="active" onclick="showPage('home',this)">🏠<br>Главная</button>
+    <button onclick="showPage('tasks',this)">📋<br>Задания</button>
+    <button onclick="showPage('partners',this)">🤝<br>Партнёры</button>
+    <button onclick="showPage('referrals',this)">👥<br>Рефералы</button>
+    <button onclick="showPage('profile',this)">👤<br>Профиль</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+
+      const user = tg.initDataUnsafe?.user;
+      if (user) {
+        document.getElementById('greeting').textContent =
+          'Добро пожаловать, ' + (user.first_name || 'пользователь') + '!';
+        document.getElementById('username').textContent =
+          user.username ? '@' + user.username : user.first_name;
+        document.getElementById('userId').textContent = 'ID: ' + user.id;
+      }
+    }
+
+    function showPage(id, button) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if (button) button.classList.add('active');
+      else {
+        const buttons = document.querySelectorAll('.nav button');
+        const index = ['home','tasks','partners','referrals','profile'].indexOf(id);
+        buttons[index].classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
